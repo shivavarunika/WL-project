@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Orange & Ash Authentication Theme - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Background & Surface */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 27%;
+    --surface: 0 0% 100%;
+    --surface-secondary: 210 20% 95%;
+
+    /* Orange Primary Palette */
+    --primary: 16 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 16 100% 55%;
+    --primary-light: 16 100% 90%;
+    --primary-glow: 16 100% 65%;
+
+    /* Ash Secondary Palette */
+    --secondary: 215 16% 47%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 215 16% 90%;
+    --secondary-dark: 215 25% 27%;
+
+    /* Neutral Ash Greys */
+    --muted: 215 16% 92%;
+    --muted-foreground: 215 16% 47%;
+    --ash-100: 215 16% 96%;
+    --ash-200: 215 16% 92%;
+    --ash-300: 215 16% 82%;
+    --ash-400: 215 16% 65%;
+    --ash-500: 215 16% 47%;
+    --ash-600: 215 25% 35%;
+    --ash-700: 215 25% 27%;
+    --ash-800: 215 25% 20%;
+
+    /* UI Components */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+    
+    --accent: 16 100% 96%;
+    --accent-foreground: 16 100% 40%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 100% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Form Elements */
+    --border: 215 16% 88%;
+    --input: 215 16% 94%;
+    --input-border: 215 16% 82%;
+    --input-focus: 16 100% 60%;
+    --ring: 16 100% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(16 100% 60%), hsl(24 100% 55%));
+    --gradient-secondary: linear-gradient(135deg, hsl(215 16% 47%), hsl(215 25% 35%));
+    --gradient-surface: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 20% 98%));
+    --gradient-ash: linear-gradient(135deg, hsl(215 16% 92%), hsl(215 16% 96%));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px hsl(215 25% 27% / 0.06);
+    --shadow-md: 0 8px 25px hsl(215 25% 27% / 0.1);
+    --shadow-lg: 0 25px 50px hsl(215 25% 27% / 0.15);
+    --shadow-orange: 0 8px 25px hsl(16 100% 60% / 0.2);
+    --shadow-inner: inset 0 2px 4px hsl(215 25% 27% / 0.06);
+
+    /* Animation */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+  }
+
+  .dark {
+    --background: 215 25% 12%;
+    --foreground: 210 20% 95%;
+    --surface: 215 25% 15%;
+    --surface-secondary: 215 25% 18%;
+
+    --primary: 16 100% 65%;
+    --primary-foreground: 215 25% 12%;
+    --primary-hover: 16 100% 60%;
+    
+    --secondary: 215 16% 25%;
+    --secondary-foreground: 210 20% 95%;
+    
+    --ash-100: 215 25% 25%;
+    --ash-200: 215 25% 22%;
+    --ash-300: 215 25% 20%;
+    --ash-400: 215 16% 35%;
+    --ash-500: 215 16% 47%;
+    --ash-600: 215 16% 65%;
+    --ash-700: 215 16% 82%;
+    --ash-800: 215 16% 92%;
+
+    --card: 215 25% 15%;
+    --card-foreground: 210 20% 95%;
+    --popover: 215 25% 15%;
+    --popover-foreground: 210 20% 95%;
+    
+    --muted: 215 25% 20%;
+    --muted-foreground: 215 16% 65%;
+    
+    --accent: 16 100% 15%;
+    --accent-foreground: 16 100% 90%;
+    
+    --border: 215 25% 20%;
+    --input: 215 25% 18%;
+    --ring: 16 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    transition: var(--transition-smooth);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-ash-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ash-400 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ash-500;
+  }
+}
+
+@layer components {
+  /* Auth Form Styles */
+  .auth-container {
+    @apply min-h-screen bg-gradient-surface flex items-center justify-center p-4;
+  }
+
+  .auth-card {
+    @apply w-full max-w-md bg-surface rounded-2xl shadow-lg border border-ash-200 overflow-hidden;
+  }
+
+  .auth-header {
+    @apply px-8 pt-8 pb-4 bg-gradient-primary;
+  }
+
+  .auth-title {
+    @apply text-2xl font-bold text-primary-foreground text-center;
+  }
+
+  .auth-subtitle {
+    @apply text-sm text-primary-foreground/80 text-center mt-1;
+  }
+
+  .auth-form {
+    @apply px-8 py-6 space-y-4;
+  }
+
+  .auth-field-group {
+    @apply space-y-2;
+  }
+
+  .auth-label {
+    @apply text-sm font-medium text-foreground;
+  }
+
+  .auth-input {
+    @apply w-full px-4 py-3 rounded-lg border border-ash-300 bg-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-fast;
+  }
+
+  .auth-input:focus {
+    @apply shadow-orange;
+  }
+
+  .auth-error {
+    @apply text-xs text-destructive mt-1;
+  }
+
+  .auth-button-primary {
+    @apply w-full bg-gradient-primary text-primary-foreground font-semibold py-3 px-6 rounded-lg shadow-orange hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-fast;
+  }
+
+  .auth-button-secondary {
+    @apply w-full bg-ash-200 text-ash-700 font-medium py-3 px-6 rounded-lg hover:bg-ash-300 transition-colors duration-fast;
+  }
+
+  .auth-link {
+    @apply text-primary hover:text-primary-hover underline underline-offset-2 transition-colors duration-fast;
+  }
+
+  .auth-divider {
+    @apply relative flex items-center justify-center my-6;
+  }
+
+  .auth-divider::before {
+    @apply absolute inset-0 flex items-center;
+    content: '';
+  }
+
+  .auth-divider::before {
+    @apply border-t border-ash-300 w-full;
+  }
+
+  .auth-divider-text {
+    @apply bg-surface px-4 text-sm text-muted-foreground;
+  }
+
+  /* OTP Styles */
+  .otp-container {
+    @apply flex justify-center space-x-2;
+  }
+
+  .otp-input {
+    @apply w-12 h-12 text-center text-lg font-bold border border-ash-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+  }
+
+  /* File Upload Styles */
+  .file-upload-area {
+    @apply border-2 border-dashed border-ash-300 rounded-lg p-6 text-center hover:border-primary transition-colors duration-fast cursor-pointer;
+  }
+
+  .file-upload-area.dragover {
+    @apply border-primary bg-primary-light;
+  }
+
+  /* Captcha Styles */
+  .captcha-container {
+    @apply bg-ash-100 border border-ash-300 rounded-lg p-4 font-mono text-center select-none;
+  }
+
+  .captcha-refresh {
+    @apply ml-2 p-1 rounded hover:bg-ash-200 transition-colors duration-fast cursor-pointer;
+  }
+
+  /* Animation Classes */
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Status Indicators */
+  .status-success {
+    @apply bg-success text-success-foreground;
+  }
+
+  .status-warning {
+    @apply bg-warning text-warning-foreground;
+  }
+
+  .status-error {
+    @apply bg-destructive text-destructive-foreground;
+  }
+}
